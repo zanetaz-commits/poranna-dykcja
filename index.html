@@ -1,0 +1,274 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<meta name="apple-mobile-web-app-title" content="Dykcja">
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#e8b9bc">
+<link rel="manifest" href="manifest.json">
+<link rel="icon" href="ikona-180.png">
+<link rel="apple-touch-icon" href="ikona-180.png">
+<title>Poranna dykcja</title>
+<style>
+@font-face { font-family: Bricolage; font-weight: 400 800; font-display: swap; src: url(font-latin-ext.woff2) format("woff2");
+  unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+1E00-1E9F, U+1EF2-1EFF, U+20A0-20AB; }
+@font-face { font-family: Bricolage; font-weight: 400 800; font-display: swap; src: url(font-latin.woff2) format("woff2");
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+2000-206F, U+20AC, U+2122, U+2212; }
+:root { --krem: #fcf1e9; --roz: #e8b9bc; --morski: #8eaba9; --tekst: #1f1f1f; --szary: #474747; }
+* { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+html, body { margin: 0; background: var(--krem); color: var(--tekst); font: 18px/1.45 Bricolage, -apple-system, sans-serif; -webkit-text-size-adjust: 100%; }
+body { padding-bottom: calc(84px + env(safe-area-inset-bottom)); overflow-x: hidden; }
+button, a.guzik { font: inherit; color: inherit; border: 0; background: none; cursor: pointer; touch-action: manipulation; }
+[hidden] { display: none !important; }
+main { max-width: 520px; margin: 0 auto; }
+.czolo { position: relative; min-height: 300px; padding: calc(26px + env(safe-area-inset-top)) 24px 0; }
+.czolo.niskie { min-height: 190px; }
+.czolo > svg { position: absolute; left: 0; top: 0; width: 84%; height: 88%; z-index: 0; }
+.czolo.niskie > svg { height: 94%; }
+.czolo > div { position: relative; width: 70%; }
+.nad { font-weight: 700; font-size: 25px; line-height: 1.12; color: var(--szary); }
+h1 { font-weight: 800; font-size: 50px; line-height: 1.02; margin: 2px 0 10px; color: var(--szary); }
+h1.dlugi { font-size: 38px; }
+.wstep { font-size: 15px; line-height: 1.35; margin: 0; color: var(--szary); }
+.film { position: absolute; right: 8px; bottom: 0; width: 158px; height: 132px; padding: 0 14px 6px; display: flex; flex-direction: column; align-items: center; justify-content: center; line-height: 1.2; font-size: 17px; }
+.film svg { position: absolute; inset: 0; width: 100%; height: 100%; z-index: 0; }
+.film span { position: relative; } .film u { text-underline-offset: 3px; font-weight: 700; }
+.odtwarzacz { position: sticky; top: env(safe-area-inset-top); z-index: 5; background: var(--krem); padding: 8px 12px; }
+.odtwarzacz iframe { display: block; width: 100%; aspect-ratio: 16/9; border: 0; border-radius: 16px; background: #000; }
+.odtwarzacz div { display: flex; justify-content: space-between; font-size: 15px; }
+.odtwarzacz div > * { padding: 9px 4px; color: var(--szary); text-decoration: underline; }
+.tresc { padding: 10px 20px; }
+section { text-align: center; margin: 26px 0; }
+h2 { font-size: 21px; font-weight: 700; margin: 0 0 6px; color: var(--szary); }
+.opis { font-size: 15px; color: var(--szary); margin: 0 0 8px; }
+.slowa p { font-size: 21px; margin: 0; padding: 10px 0; line-height: 1.35; }
+.tresc p.opis { font-size: 15px; padding: 0 0 6px; border: 0; }
+.slowa p + p, .zdania p + p { border-top: 1.5px solid #f0d9d4; }
+.zdania p { font-size: 21px; margin: 0; padding: 11px 0; line-height: 1.35; }
+.zbitki p { font-size: 23px; margin: 0; padding: 8px 0; line-height: 1.4; font-weight: 500; }
+.wiersz { background: var(--roz); border-radius: 46% 54% 50% 50% / 26% 30% 28% 24%; padding: 34px 26px; }
+.wiersz p { font-size: 22px; font-weight: 600; margin: 4px 0; line-height: 1.35; }
+.tekst p { font-size: 18px; margin: 0 0 12px; }
+.plama { background: var(--morski); border-radius: 40% 60% 48% 52% / 34% 38% 34% 38%; padding: 30px 30px; text-align: center; margin: 26px 0; font-size: 17px; }
+details { border: 2px solid var(--roz); border-radius: 26px; padding: 0 18px; margin: 14px 0; }
+summary { padding: 15px 0; font-weight: 700; font-size: 19px; color: var(--szary); cursor: pointer; }
+.krok { padding: 12px 0; border-top: 1.5px solid #f0d9d4; }
+.krok b { display: block; } .krok p { margin: 3px 0 0; font-size: 16px; line-height: 1.4; }
+.maly { background: var(--roz); border-radius: 20px; padding: 10px 18px; min-height: 44px; margin-top: 10px; font-weight: 600; font-size: 16px; font-variant-numeric: tabular-nums; }
+.maly.m { background: var(--morski); }
+.duzy { display: block; width: 100%; background: var(--szary); color: var(--krem); border-radius: 30px; min-height: 60px; font-size: 21px; font-weight: 700; margin: 12px 0; }
+.trudna { display: block; width: 100%; border: 2px solid var(--roz); border-radius: 30px; min-height: 52px; font-weight: 600; font-size: 17px; }
+.trudna[aria-pressed=true] { background: var(--roz); }
+.nagr { border-top: 1.5px solid #f0d9d4; padding: 12px 0; text-align: left; font-size: 15px; }
+.nagr audio { width: 100%; margin: 6px 0; } .nagr button { font-size: 14px; text-decoration: underline; padding: 8px 0; }
+.lista button { display: flex; width: 100%; align-items: center; gap: 14px; text-align: left; padding: 11px 2px; border-bottom: 1.5px solid #f0d9d4; font-size: 19px; min-height: 58px; }
+.lista i { flex: none; width: 36px; height: 36px; border-radius: 45% 55% 52% 48%; background: var(--roz); display: grid; place-items: center; font-style: normal; font-size: 15px; font-weight: 700; }
+.lista .zr i { background: var(--morski); } .lista small { margin-left: auto; font-size: 14px; color: var(--szary); text-align: right; }
+.blad { color: #9b2226; font-weight: 600; font-size: 16px; }
+nav { position: fixed; z-index: 6; left: 0; right: 0; bottom: 0; background: var(--krem); border-top: 2px solid var(--roz); display: flex; justify-content: center; padding-bottom: env(safe-area-inset-bottom); }
+nav button { flex: 1; max-width: 200px; min-height: 60px; font-size: 17px; color: var(--szary); }
+nav button[aria-current=page] { font-weight: 800; text-decoration: underline; text-decoration-color: var(--roz); text-decoration-thickness: 5px; text-underline-offset: 7px; }
+</style>
+</head>
+<body>
+<main id="ekran"></main>
+<nav id="menu" hidden>
+  <button data-w="dzis">Dziś</button><button data-w="lista">Lekcje</button><button data-w="nagrania">Nagrania</button>
+</nav>
+<script>
+'use strict';
+const PLAMA_R = '<svg viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true"><path fill="#e8b9bc" d="M0 0H91C88 14 100 26 100 48C101 74 86 86 72 85C56 84 48 78 36 86C22 97 4 100 1 82C0 76 0 70 0 64Z"/></svg>';
+const PLAMA_M = '<svg viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true"><path fill="#8eaba9" d="M2 52C-2 22 26 20 50 8C72 -4 92 4 98 30C104 62 88 98 62 98C36 98 6 84 2 52Z"/></svg>';
+const $ = document.getElementById('ekran'), menu = document.getElementById('menu');
+const KL = 'dykcja-lekcje', KS = 'dykcja-stan';
+const czytaj = (k, d) => { try { return JSON.parse(localStorage.getItem(k)) || d; } catch { return d; } };
+let D = czytaj(KL, null);
+let st = Object.assign({ kolejka: [], runda: 0, zrobione: {}, trudne: [], ostatni: '', ile: 0, syk: null }, czytaj(KS, {}));
+let zegar = null, rec = null, blokada = null;
+const zapisz = () => localStorage.setItem(KS, JSON.stringify(st));
+const dzis = () => { const d = new Date(); return [d.getFullYear(), String(d.getMonth() + 1).padStart(2, '0'), String(d.getDate()).padStart(2, '0')].join('-'); };
+const ladnie = s => s.split('-').reverse().slice(0, 2).join('.');
+const lekcja = id => D.lekcje.find(l => l.id === id);
+
+// el('div.klasa', 'tekst' | {atrybuty}, ...dzieci); tekst zawsze jako tekst, nigdy HTML
+function el(co, ...r) {
+  const [t, ...kl] = co.split('.'), e = document.createElement(t); if (kl.length) e.className = kl.join(' ');
+  for (const x of r.flat()) {
+    if (x == null || x === false) continue;
+    if (typeof x === 'string' || x instanceof Node) e.append(x);
+    else for (const [k, v] of Object.entries(x)) k.startsWith('on') ? e.addEventListener(k.slice(2), v) : e.setAttribute(k, v);
+  }
+  return e;
+}
+const svg = s => { const t = document.createElement('template'); t.innerHTML = s; return t.content.firstChild; };
+const czolo = (nad, tyt, wstep, film, niskie) => el('div.czolo' + (niskie ? '.niskie' : ''), svg(PLAMA_R),
+  el('div', nad && el('div.nad', nad), el('h1' + (tyt.length > 8 ? '.dlugi' : ''), tyt), wstep && el('p.wstep', wstep)), film);
+
+// Kolejka: cała książka po kolei, a od drugiej rundy trudne lekcje wracają drugi raz kilka dni później
+function dopelnij() {
+  if (st.kolejka.length) return;
+  st.runda++;
+  const k = D.lekcje.map(l => l.id);
+  if (st.runda > 1) for (const id of st.trudne) { const i = k.indexOf(id); if (i >= 0) k.splice(Math.min(i + 5, k.length), 0, id); }
+  st.kolejka = k; zapisz();
+}
+function ustaw(w, ...dzieci) {
+  clearInterval(zegar); zegar = null; if (rec) rec.stop();
+  menu.hidden = !D;
+  menu.querySelectorAll('button').forEach(b => b.dataset.w === w ? b.setAttribute('aria-current', 'page') : b.removeAttribute('aria-current'));
+  $.replaceChildren(...dzieci.flat().filter(Boolean)); scrollTo(0, 0);
+}
+
+// ---------- wczytanie lekcji ----------
+function start() {
+  const blad = el('p.blad');
+  const plik = el('input', { type: 'file', accept: '.json,application/json', hidden: '', onchange: async e => {
+    try {
+      const d = JSON.parse(await e.target.files[0].text());
+      if (d.format !== 'poranna-dykcja' || !Array.isArray(d.lekcje) || !d.lekcje.length) throw 0;
+      localStorage.setItem(KL, JSON.stringify(d)); D = d;
+      st.kolejka = st.kolejka.filter(lekcja); st.trudne = st.trudne.filter(lekcja); zapisz();
+      if (navigator.storage && navigator.storage.persist) navigator.storage.persist().catch(() => {});
+      dzisiaj();
+    } catch { blad.textContent = 'To nie jest plik z lekcjami. Wybierz „dobrze-gadasz-lekcje”.'; }
+    e.target.value = '';
+  } });
+  ustaw('', czolo('Poranna', 'dykcja', 'Jedna lekcja każdego ranka.'), el('div.tresc',
+    el('p', 'Wczytaj plik z lekcjami. Robisz to tylko raz, potem lekcje są w telefonie.'), plik,
+    el('button.duzy', { onclick: () => plik.click() }, 'Wczytaj lekcje'), blad));
+}
+
+// ---------- dziś ----------
+function dzisiaj() {
+  dopelnij();
+  const nast = lekcja(st.kolejka[0]);
+  if (st.ostatni !== dzis()) return pokaz(nast.id, 'dzis');
+  ustaw('dzis', czolo('Na dziś', 'zrobione!', 'Lekcji za Tobą: ' + st.ile + '.'), el('div.tresc',
+    el('div.plama', 'Następna lekcja: ', el('b', nast.tytul)),
+    el('button.trudna', { onclick: () => pokaz(nast.id, 'dzis') }, 'Zrób ją już teraz')));
+}
+
+// ---------- lekcja ----------
+function pokaz(id, skad) {
+  const l = lekcja(id);
+  const miejsce = el('div.odtwarzacz', { hidden: '' });
+  const film = l.film && el('button.film', { onclick: () => graj(miejsce, l.film) }, svg(PLAMA_M),
+    el('span', 'Ćwiczymy razem?'), el('span', el('u', 'Zobacz film')));
+  const r = D.rozgrzewki[st.ile % D.rozgrzewki.length];
+  const trudna = el('button.trudna', { 'aria-pressed': String(st.trudne.includes(id)), onclick: () => {
+    st.trudne = st.trudne.includes(id) ? st.trudne.filter(x => x !== id) : [...st.trudne, id]; zapisz();
+    const t = st.trudne.includes(id); trudna.setAttribute('aria-pressed', String(t)); trudna.textContent = opisT(t);
+  } }, opisT(st.trudne.includes(id)));
+  ustaw(skad, czolo(l.nad, l.tytul, l.wstep, film), miejsce, el('div.tresc',
+    el('details', el('summary', 'Najpierw: ' + r.tytul.toLowerCase()),
+      [D.oddech, ...r.kroki].map(k => el('div.krok', el('b', k.t), el('p', k.o), k.s && minutnik(k.s))),
+      el('div.krok', el('button.maly.m', { onclick: () => graj(miejsce, r.film) }, 'Film z rozgrzewką'))),
+    l.sekcje.map(s => el('section.' + s.typ, el('h2', s.tytul), s.opis && el('p.opis', s.opis), s.linie.map(x => el('p', x)), s.stoper && stoper())),
+    l.uwaga && el('div.plama', l.uwaga),
+    l.nagranie && el('section.tekst', el('h2', 'Nagranie'), el('p', l.nagranie), nagrywarka(l.tytul)),
+    el('button.duzy', { onclick: () => gotowe(id) }, 'Zrobione'), trudna));
+  if (navigator.wakeLock) navigator.wakeLock.request('screen').then(b => { if (blokada) blokada.release(); blokada = b; }).catch(() => {});
+}
+const opisT = t => t ? 'Trudna: wróci częściej ✓' : 'Oznacz jako trudną';
+function gotowe(id) {
+  const i = st.kolejka.indexOf(id); if (i >= 0) st.kolejka.splice(i, 1);
+  st.zrobione[id] = { data: dzis(), razy: ((st.zrobione[id] || {}).razy || 0) + 1 };
+  st.ostatni = dzis(); st.ile++; zapisz(); dzisiaj();
+}
+function graj(m, id) {
+  const zamknij = () => { m.replaceChildren(); m.hidden = true; };
+  m.replaceChildren(
+    el('iframe', { src: 'https://www.youtube-nocookie.com/embed/' + encodeURIComponent(id) + '?playsinline=1&rel=0&autoplay=1', title: 'Film z ćwiczeniem',
+      allow: 'autoplay; encrypted-media; picture-in-picture; fullscreen', referrerpolicy: 'strict-origin-when-cross-origin' }),
+    el('div', el('button', { onclick: zamknij }, 'Zamknij film'),
+      el('a', { href: 'https://www.youtube.com/watch?v=' + encodeURIComponent(id), target: '_blank', rel: 'noopener' }, 'Otwórz w YouTube')));
+  m.hidden = false; m.scrollIntoView({ block: 'start' });
+}
+function minutnik(s) {
+  const b = el('button.maly', { onclick: () => {
+    clearInterval(zegar); const kon = Date.now() + s * 1000;
+    const t = () => { const z = Math.ceil((kon - Date.now()) / 1000); if (z > 0) b.textContent = z + ' s'; else { clearInterval(zegar); b.textContent = 'Gotowe ✓ (jeszcze raz)'; } };
+    document.querySelectorAll('.krok .maly:not(.m)').forEach(x => { if (x !== b && / s$/.test(x.textContent)) x.textContent = 'Start'; });
+    t(); zegar = setInterval(t, 200);
+  } }, 'Start: ' + s + ' s');
+  return b;
+}
+function stoper() {
+  let od = 0; const p = el('p.opis', st.syk ? 'Ostatnio: ' + st.syk.s + ' s (' + ladnie(st.syk.data) + ')' : '');
+  const b = el('button.maly.m', { onclick: () => {
+    if (!od) { od = Date.now(); clearInterval(zegar); zegar = setInterval(() => b.textContent = 'Stop: ' + Math.floor((Date.now() - od) / 1000) + ' s', 200); b.textContent = 'Stop: 0 s'; return; }
+    clearInterval(zegar); const s = Math.round((Date.now() - od) / 1000); od = 0;
+    p.textContent = 'Teraz: ' + s + ' s' + (st.syk ? ', poprzednio: ' + st.syk.s + ' s (' + ladnie(st.syk.data) + ')' : '');
+    st.syk = { s, data: dzis() }; zapisz(); b.textContent = 'Mierz jeszcze raz';
+  } }, 'Mierz czas');
+  return el('div', b, p);
+}
+
+// ---------- nagrania (IndexedDB, tylko w telefonie) ----------
+const baza = () => new Promise((ok, nie) => { const r = indexedDB.open('dykcja', 1);
+  r.onupgradeneeded = () => r.result.createObjectStore('nagrania', { keyPath: 'id', autoIncrement: true });
+  r.onsuccess = () => ok(r.result); r.onerror = () => nie(r.error); });
+async function naBazie(tryb, f) { const b = await baza(); return new Promise((ok, nie) => {
+  const t = b.transaction('nagrania', tryb), r = f(t.objectStore('nagrania')); t.oncomplete = () => { b.close(); ok(r.result); }; t.onerror = t.onabort = () => { b.close(); nie(t.error); }; }); }
+function nagrywarka(tytul) {
+  const lista = el('div'), blad = el('p.blad');
+  const b = el('button.maly', { onclick: async () => {
+    if (rec) return rec.stop();
+    blad.textContent = ''; b.disabled = true;
+    try {
+      const mic = await navigator.mediaDevices.getUserMedia({ audio: true });
+      if (!b.isConnected) { mic.getTracks().forEach(t => t.stop()); return; }
+      const cz = [], r = new MediaRecorder(mic), od = Date.now(); let tik;
+      r.ondataavailable = e => { if (e.data.size) cz.push(e.data); };
+      r.onstop = async () => {
+        clearInterval(tik); mic.getTracks().forEach(t => t.stop()); if (rec === r) rec = null; b.textContent = 'Nagraj się';
+        try { const typ = r.mimeType || 'audio/mp4', dane = await new Blob(cz, { type: typ }).arrayBuffer();
+          await naBazie('readwrite', s => s.add({ data: dzis(), tytul, typ, dane })); pokazNagrania(lista); }
+        catch { blad.textContent = 'Nie udało się zapisać nagrania.'; }
+      };
+      r.start(); rec = r; b.textContent = 'Stop: 0 s';
+      tik = setInterval(() => b.textContent = 'Stop: ' + Math.floor((Date.now() - od) / 1000) + ' s', 250);
+    } catch { blad.textContent = 'Brak dostępu do mikrofonu. Zezwól na mikrofon i spróbuj jeszcze raz.'; }
+    finally { b.disabled = false; }
+  } }, 'Nagraj się');
+  pokazNagrania(lista);
+  return el('div', b, blad, lista);
+}
+async function pokazNagrania(gdzie) {
+  let n = []; try { n = await naBazie('readonly', s => s.getAll()); } catch {}
+  gdzie.replaceChildren(...(n.length ? n.map(x => {
+    const us = el('button', { onclick: async () => {
+      if (us.dataset.pewne) { await naBazie('readwrite', s => s.delete(x.id)); return pokazNagrania(gdzie); }
+      us.dataset.pewne = 1; us.textContent = 'Na pewno usunąć? Stuknij jeszcze raz';
+    } }, 'Usuń');
+    return el('div.nagr', el('b', ladnie(x.data) + ', ' + x.tytul), el('audio', { controls: '', preload: 'metadata', src: URL.createObjectURL(new Blob([x.dane], { type: x.typ })) }), us);
+  }) : [el('p.opis', 'Nie ma jeszcze żadnych nagrań.')]));
+}
+function nagrania() {
+  ustaw('nagrania', czolo('Twoje', 'nagrania', null, null, true), el('div.tresc', el('p', 'Nagrania są tylko w tym telefonie.'), nagrywarka('Nagranie')));
+}
+
+// ---------- lista ----------
+function lista() {
+  ustaw('lista', czolo('Wszystkie', 'lekcje', null, null, true), el('div.tresc',
+    el('div.lista', D.lekcje.map((l, i) => { const z = st.zrobione[l.id];
+      return el('button' + (z ? '.zr' : ''), { onclick: () => pokaz(l.id, 'lista') }, el('i', z ? '✓' : String(i + 1)), l.tytul,
+        el('small', [st.trudne.includes(l.id) && 'trudna', z && ladnie(z.data) + (z.razy > 1 ? ' (' + z.razy + '×)' : '')].filter(Boolean).join(', '))); })),
+    el('p.opis', D.tytul + ' ' + D.autorka),
+    el('button.trudna', { onclick: start }, 'Wczytaj plik z lekcjami od nowa')));
+}
+
+const WIDOKI = { dzis: dzisiaj, lista, nagrania };
+menu.addEventListener('click', e => { const w = e.target.dataset.w; if (w) WIDOKI[w](); });
+// Aplikacja obudzona następnego dnia z tła: pokaż nową lekcję
+let dzien = dzis();
+document.addEventListener('visibilitychange', () => { if (!document.hidden && D && dzien !== dzis()) { dzien = dzis(); dzisiaj(); } });
+D ? dzisiaj() : start();
+if ('serviceWorker' in navigator) navigator.serviceWorker.register('sw.js');
+</script>
+</body>
+</html>

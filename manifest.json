@@ -1,0 +1,14 @@
+{
+  "name": "Poranna dykcja",
+  "short_name": "Dykcja",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#fcf1e9",
+  "theme_color": "#e8b9bc",
+  "lang": "pl",
+  "icons": [
+    { "src": "ikona-180.png", "sizes": "180x180", "type": "image/png" },
+    { "src": "ikona-512.png", "sizes": "512x512", "type": "image/png" }
+  ]
+}
