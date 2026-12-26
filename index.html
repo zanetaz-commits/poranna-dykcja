@@ -87,6 +87,17 @@ const $ = document.getElementById('ekran'), menu = document.getElementById('menu
 const KL = 'dykcja-lekcje', KS = 'dykcja-stan';
 const czytaj = (k, d) => { try { return JSON.parse(localStorage.getItem(k)) || d; } catch { return d; } };
 let D = czytaj(KL, null);
+// Lekcje wczytane w wersji 1 miały zbitki w innej kolejności niż na filmie: przestaw je w telefonie, bez ponownego wczytywania
+function popraw(d) {
+  const z = d && d.wersja < 2 && d.lekcje.find(l => l.id === 'zbitki');
+  if (z && z.sekcje.length === 2) {
+    const [a, b] = z.sekcje.map(s => s.linie);
+    z.sekcje = [{ ...z.sekcje[0], linie: [...a.slice(0, 6), ...b.slice(0, 7), ...a.slice(6), ...b.slice(7)] }];
+    d.wersja = 2; localStorage.setItem(KL, JSON.stringify(d));
+  }
+  return d;
+}
+popraw(D);
 let st = Object.assign({ kolejka: [], runda: 0, zrobione: {}, trudne: [], ostatni: '', ile: 0, syk: null }, czytaj(KS, {}));
 let zegar = null, rec = null, blokada = null;
 const zapisz = () => localStorage.setItem(KS, JSON.stringify(st));
@@ -130,7 +141,7 @@ function start() {
     try {
       const d = JSON.parse(await e.target.files[0].text());
       if (d.format !== 'poranna-dykcja' || !Array.isArray(d.lekcje) || !d.lekcje.length) throw 0;
-      localStorage.setItem(KL, JSON.stringify(d)); D = d;
+      localStorage.setItem(KL, JSON.stringify(d)); D = d; popraw(D);
       st.kolejka = st.kolejka.filter(lekcja); st.trudne = st.trudne.filter(lekcja); zapisz();
       if (navigator.storage && navigator.storage.persist) navigator.storage.persist().catch(() => {});
       dzisiaj();
