@@ -1,5 +1,5 @@
 // Działanie bez internetu: same pliki aplikacji. Lekcje i postęp są w pamięci telefonu, nie tutaj.
-const WERSJA = 'dykcja-v2';
+const WERSJA = 'dykcja-v3';
 const PLIKI = ['./', './index.html', './manifest.json', './ikona-180.png', './ikona-512.png', './font-latin.woff2', './font-latin-ext.woff2'];
 self.addEventListener('install', e => e.waitUntil(caches.open(WERSJA).then(c => c.addAll(PLIKI)).then(() => self.skipWaiting())));
 // Kasuje tylko własne stare wersje: na tym samym adresie działa też inna aplikacja.

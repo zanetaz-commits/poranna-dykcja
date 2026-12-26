@@ -64,7 +64,7 @@ summary { padding: 15px 0; font-weight: 700; font-size: 19px; color: var(--szary
 .trudna { display: block; width: 100%; border: 2px solid var(--roz); border-radius: 30px; min-height: 52px; font-weight: 600; font-size: 17px; }
 .trudna[aria-pressed=true] { background: var(--roz); }
 .nagr { border-top: 1.5px solid #f0d9d4; padding: 12px 0; text-align: left; font-size: 15px; }
-.nagr audio { width: 100%; margin: 6px 0; } .nagr button { font-size: 14px; text-decoration: underline; padding: 8px 0; }
+.nagr audio { width: 100%; margin: 6px 0; } .nagr button:not(.maly) { font-size: 14px; text-decoration: underline; padding: 12px 0; } .akcje { display: flex; justify-content: space-between; align-items: center; gap: 12px; } .akcje .maly { margin: 0; flex: none; }
 .lista button { display: flex; width: 100%; align-items: center; gap: 14px; text-align: left; padding: 11px 2px; border-bottom: 1.5px solid #f0d9d4; font-size: 19px; min-height: 58px; }
 .lista i { flex: none; width: 36px; height: 36px; border-radius: 45% 55% 52% 48%; background: var(--roz); display: grid; place-items: center; font-style: normal; font-size: 15px; font-weight: 700; }
 .lista .zr i { background: var(--morski); } .lista small { margin-left: auto; font-size: 14px; color: var(--szary); text-align: right; }
@@ -249,14 +249,26 @@ function nagrywarka(tytul) {
   pokazNagrania(lista);
   return el('div', b, blad, lista);
 }
+// Na iPhonie otwiera arkusz udostępniania z „Zachowaj w Plikach”, gdzie indziej pobiera plik
+async function doPlikow(x, info) {
+  info.textContent = '';
+  const typ = x.typ.split(';')[0], kon = typ.includes('webm') ? 'webm' : typ.includes('ogg') ? 'ogg' : 'm4a';
+  const tyt = x.tytul.toLowerCase().replace(/ł/g, 'l').normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '');
+  const plik = new File([x.dane], ['dykcja', x.data, tyt, x.id].join('-') + '.' + kon, { type: typ });
+  try {
+    if (navigator.canShare && navigator.canShare({ files: [plik] })) return await navigator.share({ files: [plik] });
+    const u = URL.createObjectURL(plik); el('a', { href: u, download: plik.name }).click(); setTimeout(() => URL.revokeObjectURL(u), 60000);
+  } catch (e) { if (e.name !== 'AbortError') info.textContent = 'Nie udało się zapisać. Spróbuj jeszcze raz.'; }
+}
 async function pokazNagrania(gdzie) {
   let n = []; try { n = await naBazie('readonly', s => s.getAll()); } catch {}
   gdzie.replaceChildren(...(n.length ? n.map(x => {
-    const us = el('button', { onclick: async () => {
+    const info = el('p.blad'), us = el('button', { onclick: async () => {
       if (us.dataset.pewne) { await naBazie('readwrite', s => s.delete(x.id)); return pokazNagrania(gdzie); }
       us.dataset.pewne = 1; us.textContent = 'Na pewno usunąć? Stuknij jeszcze raz';
     } }, 'Usuń');
-    return el('div.nagr', el('b', ladnie(x.data) + ', ' + x.tytul), el('audio', { controls: '', preload: 'metadata', src: URL.createObjectURL(new Blob([x.dane], { type: x.typ })) }), us);
+    return el('div.nagr', el('b', ladnie(x.data) + ', ' + x.tytul), el('audio', { controls: '', preload: 'metadata', src: URL.createObjectURL(new Blob([x.dane], { type: x.typ })) }),
+      el('div.akcje', el('button.maly.m', { onclick: () => doPlikow(x, info) }, 'Zapisz w Plikach'), us), info);
   }) : [el('p.opis', 'Nie ma jeszcze żadnych nagrań.')]));
 }
 function nagrania() {
